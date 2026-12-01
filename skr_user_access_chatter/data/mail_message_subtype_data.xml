@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mt_check_rights_messages" model="mail.message.subtype">
+            <field name="name">Check Rights Messages</field>
+            <field name="res_model">res.users</field>
+            <field name="default" eval="False"/>
+            <field name="internal" eval="True"/>
+            <field name="description">Audit trail log for user access rights changes</field>
+        </record>
+    </data>
+</odoo>
