@@ -2,7 +2,8 @@ from markupsafe import Markup, escape
 from odoo import _, models
 
 class ResUsers(models.Model):
-    _inherit = "res.users"
+    _name = "res.users"
+    _inherit = ["res.users", "mail.thread"]
 
     def write(self, vals):
         group_keys = [

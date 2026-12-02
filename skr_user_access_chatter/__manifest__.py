@@ -13,7 +13,6 @@
     "data": [
         "data/mail_message_subtype_data.xml",
         "security/security.xml",
-        "security/ir.model.access.csv",        
         "views/res_users_views.xml",
     ],
     "installable": True,
