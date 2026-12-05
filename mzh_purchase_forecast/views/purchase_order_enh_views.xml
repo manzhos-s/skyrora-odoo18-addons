@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherit_mzh_forecast" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.mzh.forecast</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_fill_order_wizard"
+                        string="Fill in the Order"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state not in ('draft', 'sent') or not partner_id"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="attributes">
+                <attribute name="domain">[('id', 'in', parent.mzh_allowed_product_ids)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="before">
+                <field name="mzh_on_stock" optional="show"/>
+                <field name="mzh_sold_qty" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

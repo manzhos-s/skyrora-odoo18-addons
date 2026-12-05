@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_mzh_goods" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.mzh.goods</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Goods" name="mzh_goods">
+                    <field name="mzh_vendor_product_ids">
+                        <list editable="bottom">
+                            <field name="default_code"/>
+                            <field name="product_id"/>
+                            <field name="pricelist_price"/>
+                            <field name="last_purchase_price"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
